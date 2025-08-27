@@ -1,0 +1,240 @@
+/* CSS Variables for Light and Dark Themes */
+:root {
+  /* Light theme colors */
+  --color-primary: 59 130 246; /* blue-500 */
+  --color-primary-hover: 37 99 235; /* blue-600 */
+  --color-primary-light: 147 197 253; /* blue-300 */
+  
+  --color-secondary: 107 114 128; /* gray-500 */
+  --color-secondary-hover: 75 85 99; /* gray-600 */
+  
+  --color-success: 34 197 94; /* green-500 */
+  --color-warning: 245 158 11; /* amber-500 */
+  --color-error: 239 68 68; /* red-500 */
+  --color-info: 59 130 246; /* blue-500 */
+  
+  /* Background colors */
+  --color-background: 255 255 255; /* white */
+  --color-background-secondary: 249 250 251; /* gray-50 */
+  --color-background-tertiary: 243 244 246; /* gray-100 */
+  
+  /* Surface colors */
+  --color-surface: 255 255 255; /* white */
+  --color-surface-hover: 249 250 251; /* gray-50 */
+  --color-surface-active: 243 244 246; /* gray-100 */
+  
+  /* Text colors */
+  --color-text-primary: 17 24 39; /* gray-900 */
+  --color-text-secondary: 75 85 99; /* gray-600 */
+  --color-text-tertiary: 107 114 128; /* gray-500 */
+  --color-text-inverse: 255 255 255; /* white */
+  
+  /* Border colors */
+  --color-border: 209 213 219; /* gray-300 */
+  --color-border-light: 229 231 235; /* gray-200 */
+  --color-border-dark: 156 163 175; /* gray-400 */
+  
+  /* Shadow colors */
+  --color-shadow: 0 0 0; /* black with opacity */
+  
+  /* Focus ring */
+  --color-focus-ring: 59 130 246; /* blue-500 */
+  
+  /* Sidebar specific */
+  --color-sidebar-bg: 30 41 59; /* slate-800 */
+  --color-sidebar-text: 203 213 225; /* slate-300 */
+  --color-sidebar-text-active: 255 255 255; /* white */
+  --color-sidebar-border: 51 65 85; /* slate-700 */
+}
+
+/* Dark theme colors */
+:root.dark {
+  --color-primary: 96 165 250; /* blue-400 */
+  --color-primary-hover: 59 130 246; /* blue-500 */
+  --color-primary-light: 147 197 253; /* blue-300 */
+  
+  --color-secondary: 156 163 175; /* gray-400 */
+  --color-secondary-hover: 209 213 219; /* gray-300 */
+  
+  --color-success: 74 222 128; /* green-400 */
+  --color-warning: 251 191 36; /* amber-400 */
+  --color-error: 248 113 113; /* red-400 */
+  --color-info: 96 165 250; /* blue-400 */
+  
+  /* Background colors */
+  --color-background: 17 24 39; /* gray-900 */
+  --color-background-secondary: 31 41 55; /* gray-800 */
+  --color-background-tertiary: 55 65 81; /* gray-700 */
+  
+  /* Surface colors */
+  --color-surface: 31 41 55; /* gray-800 */
+  --color-surface-hover: 55 65 81; /* gray-700 */
+  --color-surface-active: 75 85 99; /* gray-600 */
+  
+  /* Text colors */
+  --color-text-primary: 243 244 246; /* gray-100 */
+  --color-text-secondary: 209 213 219; /* gray-300 */
+  --color-text-tertiary: 156 163 175; /* gray-400 */
+  --color-text-inverse: 17 24 39; /* gray-900 */
+  
+  /* Border colors */
+  --color-border: 75 85 99; /* gray-600 */
+  --color-border-light: 55 65 81; /* gray-700 */
+  --color-border-dark: 107 114 128; /* gray-500 */
+  
+  /* Shadow colors */
+  --color-shadow: 0 0 0; /* black with opacity */
+  
+  /* Focus ring */
+  --color-focus-ring: 96 165 250; /* blue-400 */
+  
+  /* Sidebar specific */
+  --color-sidebar-bg: 15 23 42; /* slate-900 */
+  --color-sidebar-text: 148 163 184; /* slate-400 */
+  --color-sidebar-text-active: 241 245 249; /* slate-100 */
+  --color-sidebar-border: 30 41 59; /* slate-800 */
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: 
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Utility classes using CSS variables */
+.bg-primary {
+  background-color: rgb(var(--color-primary));
+}
+
+.bg-surface {
+  background-color: rgb(var(--color-surface));
+}
+
+.bg-background {
+  background-color: rgb(var(--color-background));
+}
+
+.text-primary {
+  color: rgb(var(--color-text-primary));
+}
+
+.text-secondary {
+  color: rgb(var(--color-text-secondary));
+}
+
+.border-default {
+  border-color: rgb(var(--color-border));
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  --tw-ring-color: rgb(var(--color-focus-ring));
+}
+
+/* Dark mode specific adjustments */
+.dark .focus-ring {
+  --tw-ring-offset-color: rgb(var(--color-background));
+}
+
+/* Ensure proper contrast for interactive elements */
+.dark button:not(.bg-primary):not(.bg-success):not(.bg-warning):not(.bg-error) {
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-text-primary));
+  border-color: rgb(var(--color-border));
+}
+
+.dark button:not(.bg-primary):not(.bg-success):not(.bg-warning):not(.bg-error):hover {
+  background-color: rgb(var(--color-surface-hover));
+}
+
+/* Input field dark mode styles */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-text-primary));
+  border-color: rgb(var(--color-border));
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: rgb(var(--color-primary));
+  --tw-ring-color: rgb(var(--color-primary));
+}
+
+/* Modal and dropdown dark mode */
+.dark .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Ensure text remains readable in all contexts */
+.dark .text-gray-900 {
+  color: rgb(var(--color-text-primary)) !important;
+}
+
+.dark .text-gray-600 {
+  color: rgb(var(--color-text-secondary)) !important;
+}
+
+.dark .text-gray-500 {
+  color: rgb(var(--color-text-tertiary)) !important;
+}
+
+/* Sidebar dark mode enhancements */
+.dark .sidebar {
+  background-color: rgb(var(--color-sidebar-bg));
+  border-color: rgb(var(--color-sidebar-border));
+}
+
+.dark .sidebar-text {
+  color: rgb(var(--color-sidebar-text));
+}
+
+.dark .sidebar-text-active {
+  color: rgb(var(--color-sidebar-text-active));
+}
+
+/* Ensure proper contrast for badges and status indicators */
+.dark .badge-success {
+  background-color: rgba(var(--color-success), 0.2);
+  color: rgb(var(--color-success));
+}
+
+.dark .badge-warning {
+  background-color: rgba(var(--color-warning), 0.2);
+  color: rgb(var(--color-warning));
+}
+
+.dark .badge-error {
+  background-color: rgba(var(--color-error), 0.2);
+  color: rgb(var(--color-error));
+}
+
+.dark .badge-info {
+  background-color: rgba(var(--color-info), 0.2);
+  color: rgb(var(--color-info));
+}
+
+/* Scrollbar styling for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: rgb(var(--color-background-secondary));
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border));
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-border-dark));
+}
